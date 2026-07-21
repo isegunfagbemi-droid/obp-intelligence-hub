@@ -3,51 +3,136 @@ import streamlit as st
 # ── Page Configuration ──────────────────────────────────────────────────────
 st.set_page_config(
     page_title="OBP Intelligence Hub",
-    page_icon="🧠",
+    page_icon="💡",
     layout="wide"
 )
 
 # ── Custom Styling ──────────────────────────────────────────────────────────
 st.markdown("""
 <style>
-    .main { background-color: #F8F9FC; }
-    .stApp { background-color: #F8F9FC; }
+    .main { 
+    background: linear-gradient(135deg, 
+        #FFF5F2 0%, 
+        #FAFAFA 25%, 
+        #FFF0EB 50%, 
+        #FAFAFA 75%, 
+        #FFF5F2 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+}
+.stApp { 
+    background: linear-gradient(135deg, 
+        #FFF5F2 0%, 
+        #FAFAFA 25%, 
+        #FFF0EB 50%, 
+        #FAFAFA 75%, 
+        #FFF5F2 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+}
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
     .obp-header {
-        background: linear-gradient(135deg, #1F3864 0%, #2E5090 100%);
+        background: #1A1A1A;
         padding: 40px;
-        border-radius: 12px;
+        border-radius: 0px;
         margin-bottom: 24px;
         text-align: center;
+        border-bottom: 4px solid #F04C24;
     }
-    .obp-header h1 { color: white; font-size: 2.4rem; font-weight: 700; margin: 0; }
-    .obp-header p { color: #B8C8E8; font-size: 1rem; margin-top: 8px; }
-    .suggestion-card {
+    .obp-logo {
+        font-size: 1rem;
+        font-weight: 900;
+        color: #F04C24;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        margin-bottom: 6px;
+    }
+    .obp-header h1 {
+        color: #FFFFFF;
+        font-size: 2rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: -0.02em;
+    }
+    .obp-header p {
+        color: #999999;
+        font-size: 0.9rem;
+        margin-top: 8px;
+    }
+    .obp-tagline {
+        color: #F04C24;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        margin-top: 10px;
+    }
+
+    .status-badge {
+        background: #FFF0EB;
+        color: #F04C24;
+        font-size: 0.75rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: 20px;
+        display: inline-block;
+        margin-bottom: 16px;
+        border: 1px solid #F04C24;
+    }
+
+    .stat-box {
         background: white;
         border: 1px solid #E5E7EB;
-        border-left: 4px solid #2E5090;
-        border-radius: 8px;
-        padding: 14px 16px;
-        margin-bottom: 10px;
-        cursor: pointer;
-        font-size: 0.9rem;
-        color: #1F3864;
-        font-weight: 500;
+        border-top: 3px solid #F04C24;
+        border-radius: 6px;
+        padding: 14px;
+        text-align: center;
     }
+    .stat-number {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #1A1A1A;
+    }
+    .stat-label {
+        font-size: 0.72rem;
+        color: #6B7280;
+        margin-top: 2px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .section-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #6B7280;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 10px;
+        margin-top: 20px;
+    }
+
     .chat-message-user {
-        background: #2E5090;
+        background: #F04C24;
         color: white;
         padding: 12px 16px;
         border-radius: 12px 12px 2px 12px;
         margin: 8px 0;
         margin-left: 20%;
         font-size: 0.9rem;
+        line-height: 1.5;
     }
     .chat-message-ai {
         background: white;
         border: 1px solid #E5E7EB;
-        color: #222;
+        border-left: 3px solid #F04C24;
+        color: #1A1A1A;
         padding: 14px 16px;
-        border-radius: 12px 12px 12px 2px;
+        border-radius: 0px 12px 12px 0px;
         margin: 8px 0;
         margin-right: 20%;
         font-size: 0.9rem;
@@ -55,42 +140,45 @@ st.markdown("""
     }
     .source-tag {
         display: inline-block;
-        background: #EEF2F7;
-        color: #2E5090;
-        font-size: 0.75rem;
+        background: #FFF0EB;
+        color: #F04C24;
+        font-size: 0.72rem;
         font-weight: 600;
         padding: 3px 8px;
         border-radius: 4px;
-        margin-top: 8px;
+        margin-top: 6px;
         margin-right: 4px;
+        border: 1px solid #FDDDD4;
     }
-    .section-title {
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: #6B7280;
-        text-transform: uppercase;
-        letter-spacing: 0.08em;
-        margin-bottom: 10px;
-    }
-    .status-badge {
-        background: #DCFCE7;
-        color: #166534;
-        font-size: 0.75rem;
-        font-weight: 600;
-        padding: 4px 10px;
-        border-radius: 20px;
-        display: inline-block;
-        margin-bottom: 16px;
-    }
-    .stat-box {
+
+    div.stButton > button {
         background: white;
         border: 1px solid #E5E7EB;
-        border-radius: 10px;
-        padding: 16px;
-        text-align: center;
+        border-left: 3px solid #F04C24;
+        color: #1A1A1A;
+        text-align: left;
+        padding: 10px 12px;
+        border-radius: 4px;
+        font-size: 0.82rem;
+        font-weight: 500;
+        width: 100%;
+        transition: all 0.15s;
     }
-    .stat-number { font-size: 1.8rem; font-weight: 700; color: #1F3864; }
-    .stat-label { font-size: 0.8rem; color: #6B7280; margin-top: 2px; }
+    div.stButton > button:hover {
+        background: #FFF0EB;
+        border-left-color: #F04C24;
+        color: #F04C24;
+    }
+    div.stButton > button[kind="primary"] {
+        background: #F04C24;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        font-weight: 700;
+    }
+    div.stButton > button[kind="primary"]:hover {
+        background: #D43D18;
+    }
 </style>
 """, unsafe_allow_html=True)
 
@@ -157,8 +245,10 @@ def handle_question(question):
 # ── Header ──────────────────────────────────────────────────────────────────
 st.markdown("""
 <div class="obp-header">
-    <h1>🧠 OBP Intelligence Hub</h1>
+    <div class="obp-logo">OBP Agency</div>
+    <h1>Intelligence Hub</h1>
     <p>Ask anything about OBP's clients, campaigns, strategies, and institutional knowledge</p>
+    <div class="obp-tagline">The Noble Pursuit of Possibility</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -174,7 +264,6 @@ with sidebar:
     with col2:
         st.markdown('<div class="stat-box"><div class="stat-number">4</div><div class="stat-label">Departments</div></div>', unsafe_allow_html=True)
 
-    st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<div class="section-title">Suggested Questions</div>', unsafe_allow_html=True)
 
     suggestions = [
@@ -192,7 +281,6 @@ with sidebar:
             handle_question(s)
             st.rerun()
 
-    st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<div class="section-title">Filter by Department</div>', unsafe_allow_html=True)
     st.selectbox("", ["All Departments", "Account Management", "Creative", "PR", "Social & Content", "Strategy"], label_visibility="collapsed")
 
@@ -203,9 +291,9 @@ with main:
     if not st.session_state.messages:
         st.markdown("""
         <div style="text-align:center; padding: 60px 20px; color: #9CA3AF;">
-            <div style="font-size: 3rem; margin-bottom: 16px;">💬</div>
-            <div style="font-size: 1.1rem; font-weight: 600; color: #6B7280; margin-bottom: 8px;">Ask OBP Intelligence Hub anything</div>
-            <div style="font-size: 0.9rem;">Try a suggested question on the left or type your own below.</div>
+            <div style="font-size: 3rem; margin-bottom: 16px;">💡</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: #1A1A1A; margin-bottom: 8px;">Ask OBP Intelligence Hub anything</div>
+            <div style="font-size: 0.85rem; color: #6B7280;">Try a suggested question on the left or type your own below.</div>
         </div>
         """, unsafe_allow_html=True)
     else:
@@ -218,7 +306,7 @@ with main:
                 <div class="chat-message-ai">
                     {msg["content"]}
                     <br><br>
-                    <strong style="font-size:0.75rem; color:#6B7280;">SOURCES</strong><br>
+                    <strong style="font-size:0.72rem; color:#6B7280; text-transform:uppercase; letter-spacing:0.08em;">Sources</strong><br>
                     {sources_html}
                 </div>''', unsafe_allow_html=True)
 
